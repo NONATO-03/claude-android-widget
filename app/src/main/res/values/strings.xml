@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Claude Limits</string>
+    <string name="widget_label">Claude Code limits</string>
+    <string name="widget_description">Session and weekly usage for Claude Code, in Claude\'s own colors.</string>
+
+    <string name="brand_title">Claude Code</string>
+    <string name="label_session">Session</string>
+    <string name="label_weekly">Weekly</string>
+    <string name="percent_format">%d%%</string>
+    <string name="value_unknown">–</string>
+    <string name="cd_refresh">Refresh usage</string>
+    <string name="cd_spark">Claude spark</string>
+
+    <string name="empty_title">Connect Claude Code</string>
+    <string name="empty_hint_no_token">Tap to add your OAuth token</string>
+    <string name="empty_hint_loading">Fetching your limits…</string>
+
+    <string name="status_calm">All quiet — plenty of headroom.</string>
+    <string name="status_warming">Warming up nicely.</string>
+    <string name="status_hot">Running hot — pace yourself.</string>
+    <string name="status_redline">Redline — a limit is imminent.</string>
+    <string name="status_offline">Couldn\'t reach Anthropic — showing cached data.</string>
+    <string name="status_rate_limited">Usage API is throttling — showing cached data.</string>
+    <string name="status_auth_error">Token expired — tap to update it.</string>
+
+    <string name="config_title">Claude Limit Widget</string>
+    <string name="config_subtitle">Your Claude Code session and weekly limits, on the home screen.</string>
+
+    <string name="config_token_label">OAUTH ACCESS TOKEN</string>
+    <string name="config_token_hint">sk-ant-oat01-…</string>
+    <string name="config_save">Save &amp; refresh</string>
+    <string name="config_save_anyway">Save without checking</string>
+    <string name="config_checking">Checking your token with Anthropic…</string>
+    <string name="config_error_empty">Paste a token first.</string>
+    <string name="config_error_auth">Anthropic rejected that token. Grab a fresh one and try again.</string>
+    <string name="config_error_network">Couldn\'t reach Anthropic. Check your connection and retry.</string>
+    <string name="config_help_title">Where\'s my token?</string>
+    <string name="config_help_body">Paste the accessToken from a machine where you\'ve signed into Claude Code:\n\n• Windows: %USERPROFILE%\\.claude\\.credentials.json → claudeAiOauth → accessToken.\n\n• Linux / WSL: ~/.claude/.credentials.json → claudeAiOauth → accessToken.\n\n• macOS: open Keychain Access and search for “Claude Code-credentials”.\n\nThese tokens expire after a few hours — if the widget says the token was rejected, grab a fresh one and paste it again. Tokens stay on this device and are only ever sent to Anthropic\'s own servers.</string>
+    <string name="config_disclaimer">Unofficial companion app. Not affiliated with or endorsed by Anthropic. The spark mark here is a hand-drawn homage.</string>
+</resources>

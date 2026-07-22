@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Spark geometry authored in a 100x100 box, scaled into the 48dp safe zone. -->
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:pivotX="0"
+        android:pivotY="0"
+        android:translateX="29"
+        android:translateY="29">
+        <group android:rotation="0" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.4,17 Q50,6 53.6,17 Z" />
+        </group>
+        <group android:rotation="30" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L47,27 Q50,18 53,27 Z" />
+        </group>
+        <group android:rotation="60" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.8,22 Q50,12 53.2,22 Z" />
+        </group>
+        <group android:rotation="90" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L47,27 Q50,18 53,27 Z" />
+        </group>
+        <group android:rotation="120" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.4,17 Q50,6 53.6,17 Z" />
+        </group>
+        <group android:rotation="150" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.8,22 Q50,12 53.2,22 Z" />
+        </group>
+        <group android:rotation="180" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L47,27 Q50,18 53,27 Z" />
+        </group>
+        <group android:rotation="210" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.4,17 Q50,6 53.6,17 Z" />
+        </group>
+        <group android:rotation="240" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L47,27 Q50,18 53,27 Z" />
+        </group>
+        <group android:rotation="270" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.8,22 Q50,12 53.2,22 Z" />
+        </group>
+        <group android:rotation="300" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.4,17 Q50,6 53.6,17 Z" />
+        </group>
+        <group android:rotation="330" android:pivotX="50" android:pivotY="50">
+            <path android:fillColor="#D97757" android:pathData="M50,50 L46.8,22 Q50,12 53.2,22 Z" />
+        </group>
+    </group>
+</vector>

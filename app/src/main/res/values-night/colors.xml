@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Claude dark mode: charcoal surfaces, cream text, same terracotta. -->
+    <color name="claude_bg">#262624</color>
+    <color name="claude_card">#30302E</color>
+    <color name="claude_border">#3D3D3A</color>
+    <color name="claude_ink">#FAF9F5</color>
+    <color name="claude_muted">#A6A49B</color>
+    <color name="claude_terracotta">#D97757</color>
+    <color name="claude_terracotta_deep">#E08663</color>
+    <color name="claude_track">#3B3A36</color>
+    <color name="claude_hot">#E0574B</color>
+    <color name="claude_input_bg">#1F1E1D</color>
+</resources>

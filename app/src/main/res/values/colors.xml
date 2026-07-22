@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Claude palette: warm cream, soft ink, terracotta. -->
+    <color name="claude_bg">#FAF9F5</color>
+    <color name="claude_card">#FFFFFF</color>
+    <color name="claude_border">#E8E5DA</color>
+    <color name="claude_ink">#141413</color>
+    <color name="claude_muted">#87857B</color>
+    <color name="claude_terracotta">#D97757</color>
+    <color name="claude_terracotta_deep">#C15F3C</color>
+    <color name="claude_track">#ECE9DF</color>
+    <color name="claude_hot">#B0432F</color>
+    <color name="claude_input_bg">#F5F4EE</color>
+</resources>
