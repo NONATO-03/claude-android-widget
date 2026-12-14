@@ -46,13 +46,25 @@ class ClaudeLimitWidget : AppWidgetProvider() {
         fun buildViews(context: Context): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_claude_limits)
 
-            // Tapping the widget opens the setup screen.
+            val connected = Prefs.isConnected(context)
+            val authError = Prefs.lastError(context) == Prefs.ERROR_AUTH
+
+            // The gear always opens setup.
             val configIntent = Intent(context, ConfigActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val configPending = PendingIntent.getActivity(
+                context, 0, configIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.btn_settings, configPending)
+
+            // Tapping the widget opens the Claude app once signed in, setup otherwise.
+            val claudeIntent = if (connected && !authError) ClaudeApp.launchIntent(context) else null
             views.setOnClickPendingIntent(
                 R.id.widget_root,
-                PendingIntent.getActivity(
-                    context, 0, configIntent,
+                if (claudeIntent == null) configPending
+                else PendingIntent.getActivity(
+                    context, 2, claudeIntent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
             )
@@ -68,15 +80,15 @@ class ClaudeLimitWidget : AppWidgetProvider() {
                 )
             )
 
-            val token = Prefs.token(context)
             val usage = Prefs.usage(context)
 
-            if (token == null || usage == null) {
+            if (!connected || usage == null) {
                 views.setViewVisibility(R.id.content, View.GONE)
                 views.setViewVisibility(R.id.empty, View.VISIBLE)
                 val hint = when {
-                    token == null -> R.string.empty_hint_no_token
-                    Prefs.lastError(context) == Prefs.ERROR_AUTH -> R.string.status_auth_error
+                    !connected -> R.string.empty_hint_no_token
+                    authError -> authErrorText(context)
+                    Prefs.lastError(context) == Prefs.ERROR_NETWORK -> R.string.status_offline
                     else -> R.string.empty_hint_loading
                 }
                 views.setTextViewText(R.id.empty_hint, context.getString(hint))
@@ -120,7 +132,7 @@ class ClaudeLimitWidget : AppWidgetProvider() {
             }
 
             views.setTextViewText(pctId, context.getString(R.string.percent_format, window.utilization))
-            views.setTextViewText(metaId, window.resetLabel() ?: "")
+            views.setTextViewText(metaId, window.resetLabel(context) ?: "")
 
             // RemoteViews can't swap a ProgressBar's drawable, so a warm and a hot
             // bar are stacked and toggled instead.
@@ -134,9 +146,13 @@ class ClaudeLimitWidget : AppWidgetProvider() {
             )
         }
 
+        private fun authErrorText(context: Context): Int =
+            if (Prefs.authMode(context) == Prefs.MODE_WEB) R.string.status_session_expired
+            else R.string.status_auth_error
+
         private fun statusLine(context: Context, usage: Usage): String {
             when (Prefs.lastError(context)) {
-                Prefs.ERROR_AUTH -> return context.getString(R.string.status_auth_error)
+                Prefs.ERROR_AUTH -> return context.getString(authErrorText(context))
                 Prefs.ERROR_RATE_LIMIT -> return context.getString(R.string.status_rate_limited)
                 Prefs.ERROR_NETWORK -> return context.getString(R.string.status_offline)
             }

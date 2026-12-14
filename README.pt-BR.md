@@ -16,12 +16,15 @@
 # Claude Limit Widget
 
 Um widget de tela inicial para Android que mostra seus limites de uso do
-**Claude Code** num relance:
+**Claude** num relance — os mesmos limites compartilhados pelo app Claude, pelo
+claude.ai e pelo Claude Code. **Entre uma vez com sua conta Claude; nenhuma
+chave ou token para copiar.**
 
 - **Sessão** — a janela móvel de 5 horas, com o horário de reset
 - **Semana** — a janela móvel de 7 dias, com o horário de reset
 
-Ele lê os mesmos números do comando `/usage` do próprio Claude Code, e o design
+Ele lê os mesmos números da página *Configurações → Uso* do claude.ai (e do
+`/usage` do Claude Code), e o design
 é 100 % Claude: creme quente, tinta suave, medidores em terracota, detalhes em
 serifa, uma faísca desenhada à mão e uma linha de status escrita na voz
 editorial da Claude.
@@ -37,41 +40,57 @@ editorial da Claude.
 - 📊 **Os dois limites, ao vivo** — utilização da sessão (5 h) e da semana (7 d) com horários de reset
 - 🎨 **Tema Claude de ponta a ponta** — creme `#FAF9F5`, tinta `#141413`, terracota `#D97757`; o modo escuro segue o carvão `#262624` da Claude automaticamente
 - 🔥 **Estados de aquecimento** — medidores e porcentagens ficam vermelho-escuros a partir de 85 %, e a linha de status muda com o uso: *"All quiet — plenty of headroom." → "Warming up nicely." → "Running hot — pace yourself." → "Redline — a limit is imminent."*
+- 🔑 **Sem chave** — toque em *Entrar com Claude* e faça login como num navegador; o widget guarda a sessão
+- 📱 **Abre o app Claude** — tocar no widget abre direto o app oficial do Claude; ⚙ abre as configurações
+- 🇧🇷 **Português (BR) e inglês** — segue o idioma do celular
 - 🔄 **Atualização automática** — a cada 30 minutos via WorkManager, mais um botão ⟳ manual
 - 📴 **Amigável offline** — os resultados ficam em cache; sem internet ou com a API congestionada, o widget mostra os dados salvos com um aviso em vez de martelar o endpoint
 - 🪶 **Minúsculo** — nenhuma dependência de terceiros além de AndroidX core + WorkManager
 
 ## Como funciona
 
-O widget chama o endpoint de uso OAuth da Anthropic —
-`GET https://api.anthropic.com/api/oauth/usage` com o header
-`anthropic-beta: oauth-2025-04-20` — usando o seu token OAuth do Claude Code.
-A resposta contém os objetos `five_hour` e `seven_day`, cada um com
-`utilization` (0–100) e `resets_at`. É exatamente o que o comando `/usage`
-do Claude Code mostra.
+Tocar em **Entrar com Claude** abre o claude.ai dentro do app. Depois do login,
+o widget guarda essa sessão (só no celular) e lê
+`GET https://claude.ai/api/organizations/{org}/usage` — a requisição por trás
+da página *Configurações → Uso* do claude.ai. Ela devolve os objetos
+`five_hour` e `seven_day`, cada um com `utilization` (0–100) e `resets_at`. Se
+a verificação anti-robô do claude.ai recusar uma requisição HTTP simples, o app
+pergunta por uma WebView invisível, que passa como um navegador normal.
 
-> **Importante:** isso precisa do token que o **Claude Code (o CLI do
-> terminal)** guarda quando você loga com a sua assinatura do Claude. *Não*
-> é a chave de API de desenvolvedor do Console, e não existe como ler esses
-> limites de uma sessão web comum do claude.ai — esses números só existem
-> atrás do token do próprio Claude Code.
+> **Por que não ler o login direto do app Claude?** O Android isola os dados de
+> cada app; nenhum outro app consegue ler a sessão do app Claude sem root.
+> Entrar uma vez aqui é o mais próximo disso — mesma conta, mesmos limites — e
+> tocar no widget abre o app Claude.
+
+O caminho antigo continua em *Avançado*: cole um token OAuth do Claude Code e o
+widget chama `GET https://api.anthropic.com/api/oauth/usage`.
 
 ## Começando
 
-### 1. Requisitos
+1. **Requisitos** — um celular Android 8.0+ e um plano Claude **Pro/Max**.
+2. **Instale** — baixe o `claude-limit-widget-debug` da execução mais recente do
+   workflow [**Build APK**](https://github.com/NONATO-03/claude-limit-widget/actions)
+   (descompacte → instale o APK), ou compile do código-fonte (abaixo).
+3. **Adicione o widget** — segure a tela inicial → *Widgets* → **Limites do Claude**.
+4. **Entre** — toque em **Entrar com Claude** e faça login com a conta que você
+   usa no app Claude. Depois, **Pronto**.
 
-- Um celular Android 8.0+
-- Uma assinatura **Claude Pro/Max**, logada no **Claude Code** em algum computador
+Dicas de login:
 
-### 2. Instale o app
+- Use **Continuar com e-mail**. O Google bloqueia o próprio login dentro de
+  outros apps (*"disallowed_useragent"*); se sua conta Claude é do Google,
+  digite esse mesmo Gmail — o claude.ai associa as contas pelo e-mail.
+- Se o claude.ai mandar um **link** por e-mail em vez de um código, copie e
+  toque em **Colar link** na tela de login (ou compartilhe o link com o
+  *Limites do Claude*).
+- Se o widget disser que você saiu da conta, toque em ⚙ → **Entrar de novo**.
+  **Sair** nas configurações apaga a sessão e os números salvos.
 
-Baixe o `claude-limit-widget-debug` da execução mais recente do workflow
-[**Build APK**](https://github.com/NONATO-03/claude-limit-widget/actions)
-(descompacte → instale o APK), ou compile do código-fonte (abaixo).
+### Avançado: token do Claude Code
 
-### 3. Copie seu token
-
-No computador onde o Claude Code está logado:
+Se o login não funcionar para você, abra *Avançado: usar um token do Claude
+Code* nas configurações e cole o `accessToken` de um computador onde o Claude
+Code está logado:
 
 | Sistema | Onde |
 | --- | --- |
@@ -79,28 +98,11 @@ No computador onde o Claude Code está logado:
 | **Linux / WSL** | `~/.claude/.credentials.json` → `claudeAiOauth.accessToken` |
 | **macOS** | Acesso às Chaves → busque *"Claude Code-credentials"* |
 
-Comando único no Windows (PowerShell):
-
-```powershell
-(Get-Content "$env:USERPROFILE\.claude\.credentials.json" | ConvertFrom-Json).claudeAiOauth.accessToken
-```
-
-Comando único no Linux / WSL / macOS com jq:
-
 ```sh
 jq -r '.claudeAiOauth.accessToken' ~/.claude/.credentials.json
 ```
 
-### 4. Adicione o widget
-
-Segure um espaço vazio da tela inicial → *Widgets* → **Claude Code limits** →
-cole o token → **Save & refresh**. Pronto.
-
-> ⚠️ **Os tokens expiram em poucas horas.** Se o widget disser que o token foi
-> rejeitado, abra o Claude Code, mande qualquer mensagem pra ele (isso renova o
-> token guardado), e copie e cole o token novo. Trate o token como uma senha —
-> ele fica no armazenamento privado do app e só é enviado para
-> `api.anthropic.com`.
+Esses tokens expiram em poucas horas — por isso o login virou o padrão.
 
 ## Compilando do código-fonte
 
@@ -119,11 +121,14 @@ configuram um.)
 app/src/main/
 ├── java/dev/nonato/claudelimits/
 │   ├── ClaudeLimitWidget.kt   # AppWidgetProvider: renderiza o widget
-│   ├── ConfigActivity.kt      # tela de entrada do token
-│   ├── UsageApi.kt            # chama o endpoint de uso OAuth
+│   ├── ConfigActivity.kt      # configurações: entrar, sair, token avançado
+│   ├── LoginActivity.kt       # login no claude.ai numa WebView
+│   ├── ClaudeApp.kt           # abre o app oficial do Claude
+│   ├── UsageApi.kt            # uso do claude.ai + endpoint do token do Claude Code
+│   ├── WebViewFetcher.kt      # plano B com motor de navegador para o claude.ai
 │   ├── UsageWorker.kt         # atualização via WorkManager (30 min + manual)
 │   ├── Usage.kt               # modelo de dados + formatação do reset
-│   └── Prefs.kt               # armazenamento do token + cache de uso
+│   └── Prefs.kt               # sessão/token + cache de uso
 └── res/
     ├── layout/widget_claude_limits.xml   # o widget em si
     ├── drawable/ic_spark.xml             # homenagem à faísca, à mão
@@ -142,10 +147,14 @@ app/src/main/
 
 ## Perguntas frequentes
 
-**Por que não tem botão "Entrar com a Claude"?**
-A Anthropic não oferece um fluxo OAuth para apps de terceiros; o login usado
-pelo Claude Code é privado dele. Colar o token que o Claude Code já possui é
-o caminho confiável.
+**Meu login fica seguro?**
+A sessão fica no armazenamento privado do app e na WebView dele, e só é
+enviada para o `claude.ai`. **Sair** apaga as duas.
+
+**Dá para usar o login do app Claude sem entrar de novo?**
+Não. O Android isola os dados de cada app, então nenhum outro app consegue
+lê-los. Você entra uma vez aqui; o widget guarda a sessão até o claude.ai
+encerrá-la.
 
 **O widget diz que a API está congestionada.**
 O endpoint de uso limita requisições de forma agressiva. O widget recua e
@@ -157,8 +166,8 @@ não há nada para exibir.
 
 ## Aviso
 
-Projeto de hobby não oficial — sem afiliação ou endosso da Anthropic. O
-endpoint de uso não é documentado e pode mudar ou desaparecer. A faísca neste
+Projeto de hobby não oficial — sem afiliação ou endosso da Anthropic. Os
+endpoints de uso não são documentados e podem mudar ou desaparecer. A faísca neste
 app é uma homenagem original desenhada à mão, não o ativo da Anthropic.
 
 ## Licença

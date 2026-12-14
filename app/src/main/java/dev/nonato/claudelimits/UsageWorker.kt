@@ -17,11 +17,14 @@ class UsageWorker(context: Context, params: WorkerParameters) : Worker(context, 
 
     override fun doWork(): Result {
         val context = applicationContext
-        val token = Prefs.token(context) ?: return Result.success()
+        if (!Prefs.isConnected(context)) return Result.success()
 
         return try {
-            val usage = UsageApi.fetch(token)
+            val usage = UsageApi.fetch(context)
             Prefs.saveUsage(context, usage)
+            ClaudeLimitWidget.updateAll(context)
+            Result.success()
+        } catch (e: NotConnectedException) {
             ClaudeLimitWidget.updateAll(context)
             Result.success()
         } catch (e: AuthException) {

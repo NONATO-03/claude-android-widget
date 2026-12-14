@@ -1,41 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Claude Limits</string>
-    <string name="widget_label">Claude Code limits</string>
-    <string name="widget_description">Session and weekly usage for Claude Code, in Claude\'s own colors.</string>
+    <string name="widget_label">Claude limits</string>
+    <string name="widget_description">Your Claude session and weekly usage, in Claude\'s own colors. Sign in once, no key needed.</string>
 
-    <string name="brand_title">Claude Code</string>
+    <string name="brand_title" translatable="false">Claude</string>
     <string name="label_session">Session</string>
     <string name="label_weekly">Weekly</string>
-    <string name="percent_format">%d%%</string>
-    <string name="value_unknown">–</string>
+    <string name="percent_format" translatable="false">%d%%</string>
+    <string name="reset_format">resets %s</string>
+    <string name="value_unknown" translatable="false">–</string>
     <string name="cd_refresh">Refresh usage</string>
+    <string name="cd_settings">Settings</string>
     <string name="cd_spark">Claude spark</string>
+    <string name="cd_close">Close</string>
 
-    <string name="empty_title">Connect Claude Code</string>
-    <string name="empty_hint_no_token">Tap to add your OAuth token</string>
+    <string name="empty_title">Connect Claude</string>
+    <string name="empty_hint_no_token">Tap to sign in</string>
     <string name="empty_hint_loading">Fetching your limits…</string>
 
     <string name="status_calm">All quiet — plenty of headroom.</string>
     <string name="status_warming">Warming up nicely.</string>
     <string name="status_hot">Running hot — pace yourself.</string>
     <string name="status_redline">Redline — a limit is imminent.</string>
-    <string name="status_offline">Couldn\'t reach Anthropic — showing cached data.</string>
-    <string name="status_rate_limited">Usage API is throttling — showing cached data.</string>
-    <string name="status_auth_error">Token expired — tap to update it.</string>
+    <string name="status_offline">Couldn\'t reach Claude — showing cached data.</string>
+    <string name="status_rate_limited">Claude is throttling — showing cached data.</string>
+    <string name="status_auth_error">Token expired — tap ⚙ to update it.</string>
+    <string name="status_session_expired">Signed out — tap ⚙ to sign in again.</string>
 
     <string name="config_title">Claude Limit Widget</string>
-    <string name="config_subtitle">Your Claude Code session and weekly limits, on the home screen.</string>
+    <string name="config_subtitle">Your Claude session and weekly limits, on the home screen.</string>
 
-    <string name="config_token_label">OAUTH ACCESS TOKEN</string>
-    <string name="config_token_hint">sk-ant-oat01-…</string>
-    <string name="config_save">Save &amp; refresh</string>
+    <string name="config_account_label">CLAUDE ACCOUNT</string>
+    <string name="config_account_none">Not connected yet.</string>
+    <string name="config_account_web">Connected to your Claude account.</string>
+    <string name="config_account_web_named">Connected · %s</string>
+    <string name="config_account_token">Connected with a Claude Code token.</string>
+    <string name="config_account_expired">Your sign-in expired. Sign in again to keep the widget fresh.</string>
+    <string name="config_login">Sign in with Claude</string>
+    <string name="config_login_again">Sign in again</string>
+    <string name="config_done">Done</string>
+    <string name="config_logout">Sign out</string>
+    <string name="config_signed_out">Signed out. Nothing is stored anymore.</string>
+    <string name="config_open_claude">Open the Claude app</string>
+    <string name="config_get_claude">Get the Claude app</string>
+
+    <string name="config_token_toggle">Advanced: use a Claude Code token instead</string>
+    <string name="config_token_label">CLAUDE CODE OAUTH TOKEN</string>
+    <string name="config_token_hint" translatable="false">sk-ant-oat01-…</string>
+    <string name="config_save">Save token &amp; refresh</string>
     <string name="config_save_anyway">Save without checking</string>
-    <string name="config_checking">Checking your token with Anthropic…</string>
+    <string name="config_token_help">Only needed if signing in doesn\'t work for you. It\'s the accessToken in ~/.claude/.credentials.json (Windows: %USERPROFILE%\\.claude\\.credentials.json; macOS: Keychain → “Claude Code-credentials”). These tokens expire after a few hours.</string>
+    <string name="config_checking">Checking your limits with Claude…</string>
     <string name="config_error_empty">Paste a token first.</string>
-    <string name="config_error_auth">Anthropic rejected that token. Grab a fresh one and try again.</string>
-    <string name="config_error_network">Couldn\'t reach Anthropic. Check your connection and retry.</string>
-    <string name="config_help_title">Where\'s my token?</string>
-    <string name="config_help_body">Paste the accessToken from a machine where you\'ve signed into Claude Code:\n\n• Windows: %USERPROFILE%\\.claude\\.credentials.json → claudeAiOauth → accessToken.\n\n• Linux / WSL: ~/.claude/.credentials.json → claudeAiOauth → accessToken.\n\n• macOS: open Keychain Access and search for “Claude Code-credentials”.\n\nThese tokens expire after a few hours — if the widget says the token was rejected, grab a fresh one and paste it again. Tokens stay on this device and are only ever sent to Anthropic\'s own servers.</string>
+    <string name="config_error_auth">Claude didn\'t accept that sign-in. Try again.</string>
+    <string name="config_error_network">Couldn\'t reach Claude. Check your connection and retry.</string>
+    <string name="config_help_title">How does it work?</string>
+    <string name="config_help_body">Tap “Sign in with Claude” and log in with the same account you use in the Claude app. The widget then reads the numbers from Settings → Usage on claude.ai — the same session and weekly limits shared by the app, claude.ai and Claude Code.\n\n• Use “Continue with email”. Google blocks its sign-in inside other apps; if your account is a Google one, type that same Gmail address.\n\n• If Claude emails you a link instead of a code, copy the link and tap “Paste link”, or share it to Claude Limits.\n\n• Your sign-in stays on this phone and is only ever sent to claude.ai. Tapping the widget opens the Claude app.</string>
     <string name="config_disclaimer">Unofficial companion app. Not affiliated with or endorsed by Anthropic. The spark mark here is a hand-drawn homage.</string>
+
+    <string name="login_title">Sign in to Claude</string>
+    <string name="login_paste_link">Paste link</string>
+    <string name="login_hint">Use “Continue with email” (Google sign-in doesn\'t work inside apps). Got a link by email? Copy it and tap “Paste link”.</string>
+    <string name="login_no_link">Copy the claude.ai link from the email first, then tap “Paste link”.</string>
+    <string name="login_done">Signed in — the widget is updating.</string>
 </resources>

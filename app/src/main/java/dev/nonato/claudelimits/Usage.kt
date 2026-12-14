@@ -1,5 +1,6 @@
 package dev.nonato.claudelimits
 
+import android.content.Context
 import org.json.JSONObject
 import java.time.Duration
 import java.time.OffsetDateTime
@@ -17,13 +18,13 @@ data class LimitWindow(
     val isHot: Boolean get() = utilization >= HOT_THRESHOLD
 
     /** "resets 18:00" for same-day resets, "resets Tue 09:00" otherwise. */
-    fun resetLabel(): String? {
+    fun resetLabel(context: Context): String? {
         val iso = resetsAt ?: return null
         return try {
             val target = OffsetDateTime.parse(iso).atZoneSameInstant(ZoneId.systemDefault())
             val hours = Duration.between(ZonedDateTime.now(), target).toHours()
             val pattern = if (hours < 24) "HH:mm" else "EEE HH:mm"
-            "resets " + target.format(DateTimeFormatter.ofPattern(pattern))
+            context.getString(R.string.reset_format, target.format(DateTimeFormatter.ofPattern(pattern)))
         } catch (_: Exception) {
             null
         }
@@ -34,11 +35,12 @@ data class LimitWindow(
 
         fun fromJson(obj: JSONObject?): LimitWindow? {
             obj ?: return null
-            val utilization = obj.optDouble("utilization", Double.NaN)
-            if (utilization.isNaN()) return null
+            // claude.ai sends null before the window has started: nothing used yet.
+            val utilization = obj.optDouble("utilization", 0.0).takeUnless { it.isNaN() } ?: 0.0
             return LimitWindow(
-                utilization = utilization.toInt().coerceIn(0, 100),
-                resetsAt = obj.optString("resets_at").ifEmpty { null }
+                utilization = Math.round(utilization).toInt().coerceIn(0, 100),
+                // optString turns a JSON null into the text "null", so check first.
+                resetsAt = if (obj.isNull("resets_at")) null else obj.optString("resets_at").ifEmpty { null }
             )
         }
     }

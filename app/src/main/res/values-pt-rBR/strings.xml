@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Limites do Claude</string>
+    <string name="widget_label">Limites do Claude</string>
+    <string name="widget_description">Seu uso de sessão e semanal do Claude, nas cores do Claude. Entre uma vez, sem chave.</string>
+
+    <string name="label_session">Sessão</string>
+    <string name="label_weekly">Semana</string>
+    <string name="reset_format">renova %s</string>
+    <string name="cd_refresh">Atualizar uso</string>
+    <string name="cd_settings">Configurações</string>
+    <string name="cd_spark">Faísca do Claude</string>
+    <string name="cd_close">Fechar</string>
+
+    <string name="empty_title">Conecte o Claude</string>
+    <string name="empty_hint_no_token">Toque para entrar</string>
+    <string name="empty_hint_loading">Buscando seus limites…</string>
+
+    <string name="status_calm">Tudo tranquilo — bastante folga.</string>
+    <string name="status_warming">Esquentando aos poucos.</string>
+    <string name="status_hot">Esquentando — vá com calma.</string>
+    <string name="status_redline">No limite — falta pouco para travar.</string>
+    <string name="status_offline">Sem conexão com o Claude — mostrando dados salvos.</string>
+    <string name="status_rate_limited">O Claude está limitando consultas — mostrando dados salvos.</string>
+    <string name="status_auth_error">Token expirou — toque em ⚙ para atualizar.</string>
+    <string name="status_session_expired">Você saiu da conta — toque em ⚙ para entrar de novo.</string>
+
+    <string name="config_title">Claude Limit Widget</string>
+    <string name="config_subtitle">Seus limites de sessão e semanais do Claude, na tela inicial.</string>
+
+    <string name="config_account_label">CONTA CLAUDE</string>
+    <string name="config_account_none">Ainda não conectado.</string>
+    <string name="config_account_web">Conectado à sua conta Claude.</string>
+    <string name="config_account_web_named">Conectado · %s</string>
+    <string name="config_account_token">Conectado com um token do Claude Code.</string>
+    <string name="config_account_expired">Seu login expirou. Entre de novo para o widget continuar atualizando.</string>
+    <string name="config_login">Entrar com Claude</string>
+    <string name="config_login_again">Entrar de novo</string>
+    <string name="config_done">Pronto</string>
+    <string name="config_logout">Sair</string>
+    <string name="config_signed_out">Você saiu. Nada mais fica salvo.</string>
+    <string name="config_open_claude">Abrir o app Claude</string>
+    <string name="config_get_claude">Baixar o app Claude</string>
+
+    <string name="config_token_toggle">Avançado: usar um token do Claude Code</string>
+    <string name="config_token_label">TOKEN OAUTH DO CLAUDE CODE</string>
+    <string name="config_save">Salvar token e atualizar</string>
+    <string name="config_save_anyway">Salvar sem verificar</string>
+    <string name="config_token_help">Só é preciso se o login não funcionar para você. É o accessToken em ~/.claude/.credentials.json (Windows: %USERPROFILE%\\.claude\\.credentials.json; macOS: Acesso às Chaves → “Claude Code-credentials”). Esses tokens expiram em poucas horas.</string>
+    <string name="config_checking">Conferindo seus limites com o Claude…</string>
+    <string name="config_error_empty">Cole um token primeiro.</string>
+    <string name="config_error_auth">O Claude não aceitou esse login. Tente de novo.</string>
+    <string name="config_error_network">Não deu para falar com o Claude. Confira a conexão e tente de novo.</string>
+    <string name="config_help_title">Como funciona?</string>
+    <string name="config_help_body">Toque em “Entrar com Claude” e faça login com a mesma conta que você usa no app Claude. O widget passa a ler os números de Configurações → Uso do claude.ai — os mesmos limites de sessão e semanais compartilhados pelo app, pelo claude.ai e pelo Claude Code.\n\n• Use “Continuar com e-mail”. O Google bloqueia o login dele dentro de outros apps; se sua conta é do Google, digite esse mesmo endereço do Gmail.\n\n• Se o Claude mandar um link por e-mail em vez de um código, copie o link e toque em “Colar link”, ou compartilhe o link com o Limites do Claude.\n\n• Seu login fica só neste celular e só é enviado para o claude.ai. Tocar no widget abre o app Claude.</string>
+    <string name="config_disclaimer">App complementar não oficial. Sem vínculo ou endosso da Anthropic. A faísca aqui é uma homenagem desenhada à mão.</string>
+
+    <string name="login_title">Entrar no Claude</string>
+    <string name="login_paste_link">Colar link</string>
+    <string name="login_hint">Use “Continuar com e-mail” (o login do Google não funciona dentro de apps). Recebeu um link por e-mail? Copie e toque em “Colar link”.</string>
+    <string name="login_no_link">Copie primeiro o link do claude.ai que chegou no e-mail e depois toque em “Colar link”.</string>
+    <string name="login_done">Pronto — o widget está atualizando.</string>
+</resources>
